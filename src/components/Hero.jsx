@@ -89,7 +89,7 @@ const Hero = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                paddingTop: '2rem',
+                paddingTop: '5rem',
                 paddingBottom: '4rem'
             }}
         >

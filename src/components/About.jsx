@@ -184,7 +184,7 @@ const About = () => {
                         e.currentTarget.style.boxShadow = '0 0 40px rgba(139, 92, 246, 0.4), 0 0 80px rgba(139, 92, 246, 0.2)';
                     }}
                 >
-                    <img src="https://i.ibb.co.com/Z1m74M5g/IMG-20250527-112631-2.jpg" alt="Harun" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="/profile-photo.jpg" alt="Harun" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
 
                     {/* Overlay gradient */}
                     <div style={{
