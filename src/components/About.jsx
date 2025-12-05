@@ -80,27 +80,111 @@ const About = () => {
             alignItems: 'center'
         }}>
             {/* Left: Profile Image */}
-            <div ref={imageRef} style={{ display: 'flex', justifyContent: 'center' }}>
+            <div ref={imageRef} style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
+                {/* Professional Background */}
+                <div style={{
+                    position: 'absolute',
+                    width: '420px',
+                    height: '420px',
+                    borderRadius: '50%',
+                    background: 'var(--gradient-primary)',
+                    opacity: 0.15,
+                    filter: 'blur(40px)',
+                    zIndex: 0
+                }}></div>
+
+                {/* Animated Ring 1 */}
+                <div style={{
+                    position: 'absolute',
+                    width: '400px',
+                    height: '400px',
+                    borderRadius: '50%',
+                    border: '2px solid var(--color-primary)',
+                    opacity: 0.3,
+                    animation: 'pulse-ring 3s ease-in-out infinite',
+                    zIndex: 0
+                }}></div>
+
+                {/* Animated Ring 2 */}
+                <div style={{
+                    position: 'absolute',
+                    width: '450px',
+                    height: '450px',
+                    borderRadius: '50%',
+                    border: '1px solid var(--color-secondary)',
+                    opacity: 0.2,
+                    animation: 'pulse-ring 3s ease-in-out infinite 0.5s',
+                    zIndex: 0
+                }}></div>
+
+                {/* Floating Dots */}
+                <div style={{
+                    position: 'absolute',
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    background: 'var(--color-primary)',
+                    top: '20%',
+                    right: '10%',
+                    animation: 'float 4s ease-in-out infinite',
+                    zIndex: 3
+                }}></div>
+                <div style={{
+                    position: 'absolute',
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: 'var(--color-secondary)',
+                    bottom: '25%',
+                    left: '5%',
+                    animation: 'float 3s ease-in-out infinite 1s',
+                    zIndex: 3
+                }}></div>
+                <div style={{
+                    position: 'absolute',
+                    width: '10px',
+                    height: '10px',
+                    borderRadius: '50%',
+                    background: 'var(--color-accent)',
+                    top: '10%',
+                    left: '20%',
+                    animation: 'float 5s ease-in-out infinite 0.5s',
+                    zIndex: 3
+                }}></div>
+
+                <style>{`
+                    @keyframes pulse-ring {
+                        0%, 100% { transform: scale(1); opacity: 0.3; }
+                        50% { transform: scale(1.05); opacity: 0.15; }
+                    }
+                    @keyframes float {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-15px); }
+                    }
+                `}</style>
+
                 <div className="profile-frame" style={{
                     width: '350px',
                     height: '350px',
                     borderRadius: '50%',
-                    border: '3px solid var(--color-primary)',
-                    boxShadow: 'var(--shadow-glow)',
+                    border: '4px solid transparent',
+                    background: 'linear-gradient(var(--color-bg), var(--color-bg)) padding-box, var(--gradient-primary) border-box',
+                    boxShadow: '0 0 40px rgba(139, 92, 246, 0.4), 0 0 80px rgba(139, 92, 246, 0.2)',
                     overflow: 'hidden',
                     position: 'relative',
-                    transition: 'transform 0.5s ease, box-shadow 0.5s ease'
+                    transition: 'transform 0.5s ease, box-shadow 0.5s ease',
+                    zIndex: 1
                 }}
                     onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = 'translateY(-10px) rotate(3deg)';
-                        e.currentTarget.style.boxShadow = 'var(--shadow-glow-strong)';
+                        e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)';
+                        e.currentTarget.style.boxShadow = '0 0 60px rgba(139, 92, 246, 0.5), 0 0 120px rgba(139, 92, 246, 0.3)';
                     }}
                     onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = 'translateY(0) rotate(0)';
-                        e.currentTarget.style.boxShadow = 'var(--shadow-glow)';
+                        e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                        e.currentTarget.style.boxShadow = '0 0 40px rgba(139, 92, 246, 0.4), 0 0 80px rgba(139, 92, 246, 0.2)';
                     }}
                 >
-                    <img src="/profile.png" alt="Harun" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="https://i.ibb.co.com/Z1m74M5g/IMG-20250527-112631-2.jpg" alt="Harun" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
 
                     {/* Overlay gradient */}
                     <div style={{
@@ -108,8 +192,8 @@ const About = () => {
                         bottom: 0,
                         left: 0,
                         right: 0,
-                        height: '50%',
-                        background: 'linear-gradient(to top, rgba(0,0,0,0.7), transparent)',
+                        height: '40%',
+                        background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)',
                         pointerEvents: 'none'
                     }}></div>
                 </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ArrowDown } from '@phosphor-icons/react';
+import { ArrowDown, DownloadSimple } from '@phosphor-icons/react';
 
 const Hero = () => {
     const heroRef = useRef(null);
@@ -83,12 +83,14 @@ const Hero = () => {
             id="hero"
             className="section"
             style={{
-                height: '100vh',
-                overflow: 'hidden',
+                minHeight: '100vh',
+                overflow: 'visible',
                 position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center'
+                justifyContent: 'center',
+                paddingTop: '2rem',
+                paddingBottom: '4rem'
             }}
         >
             {/* Spline Background */}
@@ -164,11 +166,158 @@ const Hero = () => {
                 </h1>
 
                 <style>{`
-                    @keyframes blink {
-                        0%, 100% { opacity: 1; }
-                        50% { opacity: 0; }
-                    }
-                `}</style>
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    /* Global Hero Responsiveness */
+    #hero {
+        padding: 0 1rem;
+    }
+
+    /* Large Screens (4K / Ultra Wide) */
+    @media (min-width: 1600px) {
+        #hero h1 {
+            font-size: 7rem !important;
+        }
+        #hero p {
+            font-size: 1.6rem !important;
+            max-width: 900px !important;
+        }
+        #hero .tech-tags span {
+            font-size: 1rem !important;
+            padding: 0.7rem 1.4rem !important;
+        }
+        #hero .hero-buttons a {
+            font-size: 1.2rem !important;
+            padding: 1.2rem 3rem !important;
+        }
+    }
+
+    /* Laptop & Tablet Landscape */
+    @media (max-width: 1200px) {
+        #hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.5rem) !important;
+        }
+        #hero p {
+            max-width: 600px !important;
+        }
+    }
+
+    /* Tablet */
+    @media (max-width: 992px) {
+        #hero .container {
+            padding: 0 1rem !important;
+        }
+        #hero h1 span:first-child {
+            font-size: 1.4rem !important;
+        }
+        #hero p {
+            font-size: 1rem !important;
+        }
+        #hero .tech-tags {
+            margin-bottom: 1.8rem !important;
+        }
+        #hero .tech-tags span {
+            padding: 0.45rem 0.9rem !important;
+            font-size: 0.8rem !important;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        #hero {
+            min-height: auto !important;
+            height: auto !important;
+            overflow: visible !important;
+            padding-top: 6rem !important;
+            padding-bottom: 5rem !important;
+        }
+        
+        #hero .container {
+            padding: 0 1rem !important;
+        }
+
+        #hero h1 {
+            font-size: clamp(1.8rem, 7vw, 3rem) !important;
+        }
+
+        #hero h1 span:first-child {
+            font-size: 1.2rem !important;
+        }
+
+        #hero h1 span:nth-child(2) {
+            min-height: 2.2rem !important;
+        }
+
+        #hero p {
+            font-size: 0.95rem !important;
+            line-height: 1.7 !important;
+            padding: 0 0.5rem !important;
+        }
+        
+        #hero .tech-tags {
+            gap: 0.5rem !important;
+            margin-bottom: 1.8rem !important;
+        }
+        
+        #hero .tech-tags span {
+            padding: 0.4rem 0.8rem !important;
+            font-size: 0.75rem !important;
+        }
+
+        #hero .hero-buttons {
+            flex-direction: column !important;
+            width: 100% !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+        }
+
+        #hero .hero-buttons a {
+            width: 100% !important;
+            text-align: center !important;
+            justify-content: center !important;
+            padding: 0.9rem 1.5rem !important;
+            font-size: 1rem !important;
+        }
+    }
+
+    /* Small Mobile (iPhone SE / Fold / 360px) */
+    @media (max-width: 480px) {
+        #hero h1 {
+            font-size: clamp(1.6rem, 7vw, 2.6rem) !important;
+        }
+        #hero p {
+            font-size: 0.9rem !important;
+        }
+        #hero .hero-buttons a {
+            padding: 0.8rem 1.2rem !important;
+            font-size: 0.9rem !important;
+        }
+        #hero .scroll-indicator {
+            bottom: 1.5rem !important;
+        }
+        #hero .scroll-indicator span {
+            font-size: 0.75rem !important;
+        }
+    }
+
+    /* Ultra Small Devices (320px) */
+    @media (max-width: 360px) {
+        #hero h1 {
+            font-size: 1.4rem !important;
+        }
+        #hero p {
+            font-size: 0.85rem !important;
+        }
+        #hero .tech-tags span {
+            font-size: 0.7rem !important;
+            padding: 0.35rem 0.7rem !important;
+        }
+    }
+`}</style>
+
 
                 <p style={{
                     fontSize: 'clamp(1rem, 2vw, 1.25rem)',
@@ -183,7 +332,7 @@ const Hero = () => {
                 </p>
 
                 {/* Tech Stack Highlights */}
-                <div style={{
+                <div className="tech-tags" style={{
                     display: 'flex',
                     gap: '1rem',
                     justifyContent: 'center',
@@ -214,11 +363,12 @@ const Hero = () => {
                     ))}
                 </div>
 
-                <div style={{
+                <div className="hero-buttons" style={{
                     display: 'flex',
                     gap: '1.5rem',
                     justifyContent: 'center',
-                    flexWrap: 'wrap'
+                    flexWrap: 'wrap',
+                    marginTop: '1.5rem'
                 }}>
                     <a
                         href="#projects"
@@ -277,11 +427,44 @@ const Hero = () => {
                     >
                         Get In Touch
                     </a>
+                    <a
+                        href="https://drive.google.com/file/d/1AhKleR1qQ15rlRXqolvvsM_5GpqaLYqQ/view?usp=drive_link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                            padding: '1rem 2.5rem',
+                            fontSize: '1.1rem',
+                            fontWeight: 600,
+                            background: 'transparent',
+                            border: '2px solid var(--glass-border)',
+                            color: 'white',
+                            borderRadius: 'var(--radius-full)',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem'
+                        }}
+                        onMouseEnter={(e) => {
+                            e.target.style.background = 'var(--glass-bg)';
+                            e.target.style.borderColor = 'var(--color-primary)';
+                            e.target.style.transform = 'translateY(-3px)';
+                        }}
+                        onMouseLeave={(e) => {
+                            e.target.style.background = 'transparent';
+                            e.target.style.borderColor = 'var(--glass-border)';
+                            e.target.style.transform = 'translateY(0)';
+                        }}
+                    >
+                        <DownloadSimple size={20} weight="bold" />
+                        Download Resume
+                    </a>
                 </div>
             </div>
 
             {/* Scroll Indicator */}
             <div
+                className="scroll-indicator"
                 ref={scrollIndicatorRef}
                 onClick={scrollToAbout}
                 style={{
