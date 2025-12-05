@@ -10,7 +10,8 @@ import {
     EnvelopeSimple,
     PaperPlaneRight,
     CheckCircle,
-    XCircle
+    XCircle,
+    WhatsappLogo
 } from '@phosphor-icons/react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -162,6 +163,7 @@ const Contact = () => {
         { Icon: GithubLogo, href: "https://github.com/harunhira69", label: "GitHub" },
         { Icon: LinkedinLogo, href: "https://www.linkedin.com/in/harunmern/", label: "LinkedIn" },
         { Icon: TwitterLogo, href: "https://x.com/harunabhi4", label: "Twitter" },
+        { Icon: WhatsappLogo, href: "https://wa.me/8801794908771", label: "WhatsApp" },
         { Icon: EnvelopeSimple, href: "mailto:harunabhi4@gmail.com", label: "Email" }
     ];
 
